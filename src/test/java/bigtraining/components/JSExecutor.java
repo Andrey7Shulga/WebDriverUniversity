@@ -37,7 +37,10 @@ public class JSExecutor {
 
     public void scrollToSpecificElement(String elementXpath) {
         WebElement element = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(elementXpath)));
-        js.executeScript("arguments[0].scrollIntoView(true)", element);
+        js.executeScript(
+                "arguments[0].scrollIntoView({block: 'center', inline: 'center'});",
+                element
+        );
     }
 
     public void scrollUntilTheBottomOfThePage() {

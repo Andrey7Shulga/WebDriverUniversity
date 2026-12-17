@@ -1,23 +1,20 @@
 package bigtraining.tests;
 
+import java.time.Duration;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import bigtraining.components.Helper;
 import bigtraining.components.JSExecutor;
-import bigtraining.listeners.WebDriverListener;
 import bigtraining.pages.*;
-import io.github.bonigarcia.wdm.WebDriverManager;
 import org.apache.log4j.BasicConfigurator;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.support.events.EventFiringWebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.BeforeClass;
-import org.testng.annotations.BeforeMethod;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 
-import java.util.concurrent.TimeUnit;
 
 public class BaseTest {
+
     protected WebDriver driver;
     protected WebDriverWait wait;
     protected Helper hp;
@@ -32,26 +29,15 @@ public class BaseTest {
 
     protected final String url = "http://webdriveruniversity.com/index.html";
 
-    @BeforeClass
-    public void beforeClass() {
-        //WebDriver setup
-        WebDriverManager.chromedriver().setup();
-    }
 
-    @BeforeMethod
-    public void beforeMethod() {
-        ///Log4J configuration
+    @BeforeEach
+    public void beforeEach() {
         BasicConfigurator.configure();
 
         driver = new ChromeDriver();
         driver.manage().window().maximize();
-        driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);
-        wait = new WebDriverWait(driver, 12);
-
-        //WebListener setup
-        EventFiringWebDriver eventFiringWebDriver = new EventFiringWebDriver(driver);
-        eventFiringWebDriver.register(new WebDriverListener());
-        driver = eventFiringWebDriver;
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+        wait = new WebDriverWait(driver, Duration.ofSeconds(12));
 
         hp = new Helper(driver, wait);
         jsExecutor = new JSExecutor(driver, wait);
@@ -66,18 +52,11 @@ public class BaseTest {
         driver.get(url);
     }
 
-    @AfterMethod
-    public void afterMethod() {
-        if(driver != null) {
-            driver.manage().deleteAllCookies();
+    @AfterEach
+    public void afterEach() {
+        if (driver != null) {
             driver.quit();
-        }
-    }
-
-    @AfterClass
-    public void afterClass () {
-        if(driver != null) {
-            driver.quit();
+            driver = null;
         }
     }
 }

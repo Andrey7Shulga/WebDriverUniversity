@@ -1,19 +1,19 @@
 package bigtraining.tests;
 
 import bigtraining.components.Menu;
-import bigtraining.listeners.TestListener;
+import bigtraining.listeners.JUnitTestExtension;
 import bigtraining.pages.*;
-import dataprovider.ContactUsDataProvider;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.openqa.selenium.WebElement;
-import org.testng.annotations.Listeners;
-import org.testng.annotations.Test;
 
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.testng.AssertJUnit.assertEquals;
 
-@Listeners(TestListener.class)
+@ExtendWith(JUnitTestExtension.class)
 public class Testing extends BaseTest {
 
     @Test
@@ -31,10 +31,11 @@ public class Testing extends BaseTest {
         cu.typeData();
         hp.clickElement(ContactUs.submitButtonXpath);
         //get the element message
-        assertEquals(ContactUs.validMessage, hp.getTextFromElement(ContactUs.validMessageXpath));
+        assertThat(hp.getTextFromElement(ContactUs.validMessageXpath)).isEqualTo(ContactUs.validMessage);
     }
 
-    @Test(dataProvider = "SubmitToUs", dataProviderClass = ContactUsDataProvider.class)
+    @ParameterizedTest
+    @MethodSource("dataprovider.ContactUsDataProvider#submitToUs")
     public void testContactUsDataProvider(
             String fNameValue,
             String lNameValue,
@@ -59,17 +60,20 @@ public class Testing extends BaseTest {
          hp.openPageNeeded(Menu.button_clicks_usXpath, ButtonClick.tabName);
          //getting MoveAndClick action asserting a success window message and close the popup window
          hp.actionMoveAndClickElement(ButtonClick.ActionMoveClickButton_Xpath);
-         assertEquals(ButtonClick.passText, hp.getTextFromElement(ButtonClick.passTextXpath));
+         assertThat(hp.getTextFromElement(ButtonClick.passTextXpath)).isEqualTo(ButtonClick.passText);
+
          hp.sleep(1000);
          hp.clickElement(ButtonClick.CloseButton);
          //click the WebElement button asserting a success window message and close the popup window
          hp.clickElement(ButtonClick.webElementClickButton_Xpath);
-         assertEquals(ButtonClick.webPassText, hp.getTextFromElement(ButtonClick.webPassTextXpath));
+         assertThat(hp.getTextFromElement(ButtonClick.webPassTextXpath)).isEqualTo(ButtonClick.webPassText);
+
          hp.sleep(1000);
          hp.clickElement(ButtonClick.webCloseButton);
          //javascript click asserting a success window message and close the popup window
          jsExecutor.clickOnElement("#button2");
-         assertEquals(ButtonClick.jsPassText, hp.getTextFromElement(ButtonClick.jsPassTextXpath));
+         assertThat(hp.getTextFromElement(ButtonClick.jsPassTextXpath)).isEqualTo(ButtonClick.jsPassText);
+
          hp.sleep(1000);
          hp.clickElement(ButtonClick.jsCloseButton);
      }
@@ -80,7 +84,8 @@ public class Testing extends BaseTest {
         hp.openPageNeeded(Menu.toDoList_click_Xpath, ToDoList.tabName);
         //create and check a list of elements names
         List<String> containerNames = tdl.checkContainerSizeAndGetNamesList();
-        assertEquals(3, containerNames.size());
+        assertThat(containerNames.size()).isEqualTo(3);
+
         tdl.findNeededElementXpath(containerNames, ToDoList.nameToDelete);
         hp.hoverAnElementNeeded(ToDoList.elementToDeleteXpath);
         //delete an element
@@ -88,13 +93,14 @@ public class Testing extends BaseTest {
         hp.waitUntilElementsValueIsAbsence(ToDoList.elementXpathToFindText, ToDoList.nameToDelete);
         //check a list of elements names
         containerNames = tdl.checkContainerSizeAndGetNamesList();
-        assertEquals(2, containerNames.size());
+        assertThat(containerNames.size()).isEqualTo(2);
+
         //submit a new element
         hp.typeAndSubmitNewElement(ToDoList.newElementFieldXpath, ToDoList.newName);
         hp.waitUntilElementIsPresented(ToDoList.elementXpathToFindText, ToDoList.newName);
         //check a list of elements names
         containerNames = tdl.checkContainerSizeAndGetNamesList();
-        assertEquals(3, containerNames.size());
+        assertThat(containerNames.size()).isEqualTo(3);
         hp.sleep(2000);
     }
 

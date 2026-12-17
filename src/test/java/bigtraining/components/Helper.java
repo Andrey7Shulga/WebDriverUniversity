@@ -5,6 +5,7 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.JavascriptExecutor;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -143,7 +144,33 @@ public class Helper {
     }
 
     public void clickElement(String elementXpath) {
-        collectPresentedWebElement(elementXpath).click();
+        WebElement element = wait.until(
+                ExpectedConditions.presenceOfElementLocated(
+                        By.xpath(elementXpath)
+                )
+        );
+
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+
+        // Disable smooth scrolling to make positioning deterministic.
+        js.executeScript(
+                "document.documentElement.style.scrollBehavior = 'auto';"
+        );
+
+        // Scroll the element to the center of the viewport.
+        js.executeScript(
+                "arguments[0].scrollIntoView({block: 'center', inline: 'center'});",
+                element
+        );
+
+        // Wait until the element is clickable.
+        wait.until(
+                ExpectedConditions.elementToBeClickable(
+                        By.xpath(elementXpath)
+                )
+        );
+
+        element.click();
     }
 
     public void clickElementFromList (String elementsListXpath, String elementText) {
