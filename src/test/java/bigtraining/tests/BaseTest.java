@@ -1,6 +1,9 @@
 package bigtraining.tests;
 
 import java.time.Duration;
+
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import bigtraining.components.Helper;
 import bigtraining.components.JSExecutor;
@@ -54,5 +57,12 @@ public class BaseTest {
             driver.quit();
             driver = null;
         }
+    }
+
+    public byte[] takeScreenshot() {
+        if (driver instanceof TakesScreenshot screenshotDriver) {
+            return screenshotDriver.getScreenshotAs(OutputType.BYTES);
+        }
+        return null;
     }
 }
