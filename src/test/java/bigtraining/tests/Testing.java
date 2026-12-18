@@ -96,10 +96,13 @@ public class Testing extends BaseTest {
         List<String> containerNames = tdl.checkContainerSizeAndGetNamesList();
         assertThat(containerNames.size()).isEqualTo(3);
 
-        tdl.findNeededElementXpath(containerNames, ToDoList.nameToDelete);
-        hp.hoverAnElementNeeded(ToDoList.elementToDeleteXpath);
+        String elementToDeleteXpath =
+                tdl.findNeededElementXpath(containerNames, ToDoList.nameToDelete);
+
+        hp.hoverAnElementNeeded(elementToDeleteXpath);
+
         //delete an element
-        hp.clickElement(ToDoList.elementDeleteButtonXpath);
+        hp.clickElement(elementToDeleteXpath + "/span/i");
         hp.waitUntilElementsValueIsAbsence(ToDoList.elementXpathToFindText, ToDoList.nameToDelete);
         //check a list of elements names
         containerNames = tdl.checkContainerSizeAndGetNamesList();

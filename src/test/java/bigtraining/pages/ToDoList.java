@@ -1,7 +1,6 @@
 package bigtraining.pages;
 
 import bigtraining.components.Helper;
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -18,10 +17,6 @@ public class ToDoList {
     public static final String nameToDelete = "Practice magic";
     public static final String newName = "New age";
     public static final String elementXpathToFindText = "//body";
-    public static String elementDeleteButtonXpath = null;
-    public static String elementToDeleteXpath = null;
-
-    int index;
     public static final String containerListXpath = "//ul/li";
     public static final String newElementFieldXpath = "//input";
 
@@ -31,24 +26,35 @@ public class ToDoList {
     }
 
     public List<String> checkContainerSizeAndGetNamesList() {
-        List<String> list = new ArrayList<>();
-        List<WebElement> containerList = new Helper(driver, wait).collectWebElementsList(containerListXpath);
-        containerList.forEach( i -> {
-            int newIndex = containerList.indexOf(i) + 1;
-            String text = driver.findElement(By.xpath("" + containerListXpath + "[" + newIndex + "]" + "")).getText();
-            list.add(text);
-            }
-        );
-        return list;
+        List<WebElement> containerList =
+                new Helper(driver, wait).collectWebElementsList(containerListXpath);
+
+        return containerList.stream()
+                .map(WebElement::getText)
+                .toList();
     }
 
-    public void findNeededElementXpath(List<String> list, String nameToDelete) {
+    public String findNeededElementXpath(List<String> list, String nameToDelete) {
+        List<Integer> indexes = new ArrayList<>();
+
         for (int i = 0; i < list.size(); i++) {
             if (list.get(i).equals(nameToDelete)) {
-                index =  i + 1;
-                elementToDeleteXpath = containerListXpath + "[" + index + "]";
-                elementDeleteButtonXpath = elementToDeleteXpath + "/span/i";
+                indexes.add(i + 1);
             }
         }
+
+        if (indexes.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Element not found: " + nameToDelete
+            );
+        }
+
+        if (indexes.size() > 1) {
+            throw new IllegalStateException(
+                    "Multiple elements found: " + nameToDelete
+            );
+        }
+
+        return containerListXpath + "[" + indexes.getFirst() + "]";
     }
 }
