@@ -134,10 +134,12 @@ public class Testing extends BaseTest {
         assertThat(abc).hasSize(4);
 
         //check whether any checkbox is selected and deselect it if it is
-        hp.deselectAllElementsFromList(
+        List<Boolean> selectedStates = hp.deselectAllElementsFromList(
                 abc,
                 DropD_CheckB_RadioB.checkBoxesCommonXpath,
                 DropD_CheckB_RadioB.checkBoxesEndXpath);
+
+        assertThat(selectedStates).containsOnly(false);
 
         //select elements with names 'Option 2' and 'Option 4'
         dcr.selectNeededElements(abc, "Option 2", "Option 4");

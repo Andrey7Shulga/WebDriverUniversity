@@ -1,6 +1,10 @@
 package bigtraining.components;
 
-import org.openqa.selenium.*;
+import org.openqa.selenium.Alert;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
@@ -9,7 +13,6 @@ import org.openqa.selenium.JavascriptExecutor;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import static org.assertj.core.api.Assertions.assertThat;
 
 public class Helper {
 
@@ -32,11 +35,6 @@ public class Helper {
     public List<WebElement> collectWebElementsList (String xPath) {
         Objects.requireNonNull(xPath);
         return wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(By.xpath(xPath)));
-    }
-
-    public WebElement collectPresentedWebElement (String xPath) {
-        Objects.requireNonNull(xPath);
-        return wait.until(ExpectedConditions.elementToBeClickable(By.xpath(xPath)));
     }
 
     public WebElement collectVisibleWebElement (String xPath) {
@@ -75,11 +73,11 @@ public class Helper {
     }
 
     public void scrollBarElementActivate(String elementXpath) {
-        collectPresentedWebElement(elementXpath).sendKeys(Keys.END);
+        collectClickableWebElement(elementXpath).sendKeys(Keys.END);
     }
 
     public void sendKeysToElement(String elementXpath, String text) {
-        collectPresentedWebElement(elementXpath).sendKeys(text);
+        collectClickableWebElement(elementXpath).sendKeys(text);
     }
 
     public List<String> clickEnabledElementsAndCollectValues(List<WebElement> elements) {
@@ -95,16 +93,27 @@ public class Helper {
         return values;
     }
 
-    public void deselectAllElementsFromList (List<WebElement> abc, String startXpath, String endXpath) {
-        for (WebElement el : abc) {
-            int index = abc.indexOf(el) + 1;
-            WebElement checkBox = collectClickableWebElement(startXpath + "[" + index + "]" + endXpath);
-            if (checkBox.isSelected()) {
-                checkBox.click();
-                wait.until(ExpectedConditions.elementSelectionStateToBe(checkBox, false));
+    public List<Boolean> deselectAllElementsFromList(
+            List<WebElement> elements,
+            String startXpath,
+            String endXpath
+    ) {
+        List<Boolean> selectedStates = new ArrayList<>();
+
+        for (int i = 0; i < elements.size(); i++) {
+            WebElement checkbox = collectClickableWebElement(
+                    startXpath + "[" + (i + 1) + "]" + endXpath
+            );
+
+            if (checkbox.isSelected()) {
+                checkbox.click();
+                wait.until(ExpectedConditions.elementSelectionStateToBe(checkbox, false));
             }
-            assertThat(checkBox.isSelected()).isFalse();
+
+            selectedStates.add(checkbox.isSelected());
         }
+
+        return selectedStates;
     }
 
     public void selectDropDownElement (String selectXpath, String value) {
@@ -164,41 +173,41 @@ public class Helper {
      * ACTIONS BLOCK - START
      */
     public void actionMoveAndClickElement(String xPath) {
-        actions.moveToElement(collectPresentedWebElement(xPath), 50, 20)
+        actions.moveToElement(collectClickableWebElement(xPath), 50, 20)
                 .click()
                 .build()
                 .perform();
     }
 
     public void dragAndDropTest(String dragXpath, String dropXpath) {
-        actions.dragAndDrop(collectPresentedWebElement(dragXpath), collectPresentedWebElement(dropXpath))
+        actions.dragAndDrop(collectClickableWebElement(dragXpath), collectClickableWebElement(dropXpath))
                 .pause(2000)
                 .build()
                 .perform();
     }
 
     public void doubleClickTest (String xPath) {
-        actions.doubleClick(collectPresentedWebElement(xPath))
+        actions.doubleClick(collectClickableWebElement(xPath))
                 .pause(2000)
                 .build()
                 .perform();
     }
 
     public void clickAndHoldTest (String xPath) {
-        actions.clickAndHold(collectPresentedWebElement(xPath))
+        actions.clickAndHold(collectClickableWebElement(xPath))
                 .pause(2000)
                 .build()
                 .perform();
     }
 
     public void hoverAnElementNeeded (String xPath) {
-        actions.moveToElement(collectPresentedWebElement(xPath))
+        actions.moveToElement(collectClickableWebElement(xPath))
                 .build()
                 .perform();
     }
 
     public void typeAndSubmitNewElement (String elementXPath, String newValue) {
-        actions.click(collectPresentedWebElement(elementXPath))
+        actions.click(collectClickableWebElement(elementXPath))
                 .sendKeys(newValue)
                 .sendKeys(Keys.ENTER)
                 .build().perform();
@@ -209,7 +218,7 @@ public class Helper {
      */
 
     public String getTextFromAttribute (String xpath, String attribute) {
-        return collectPresentedWebElement(xpath).getAttribute(attribute);
+        return collectClickableWebElement(xpath).getAttribute(attribute);
     }
 
     public void waitAttributeToHaveValue (String xpath, String attribute, String value) {
@@ -218,7 +227,7 @@ public class Helper {
 
 
     public void setValue (String xpath, String val) {
-        WebElement element = collectPresentedWebElement(xpath);
+        WebElement element = collectClickableWebElement(xpath);
         element.clear();
         element.sendKeys(val);
     }
@@ -259,54 +268,4 @@ public class Helper {
         collectAlert().dismiss();
     }
     /*** END ALERTS ***/
-
-    public void clear() {}
-
-    public String getTagName() {
-        return null;
-    }
-
-    public String getAttribute(String s) {
-        return null;
-    }
-
-    public boolean isSelected() {
-        return false;
-    }
-
-    public boolean isEnabled() {
-        return false;
-    }
-
-    public List<WebElement> findElements(By by) {
-        return null;
-    }
-
-    public WebElement findElement(By by) {
-        return null;
-    }
-
-    public boolean isDisplayed() {
-        return false;
-    }
-
-    public Point getLocation() {
-        return null;
-    }
-
-    public Dimension getSize() {
-        return null;
-    }
-
-    public Rectangle getRect() {
-        return null;
-    }
-
-    public String getCssValue(String s) {
-        return null;
-    }
-
-    public <X> X getScreenshotAs(OutputType<X> outputType) throws WebDriverException {
-        return null;
-    }
 }

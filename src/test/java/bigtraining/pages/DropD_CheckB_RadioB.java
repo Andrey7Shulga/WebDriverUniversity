@@ -40,7 +40,7 @@ public class DropD_CheckB_RadioB {
             int index = abc.indexOf(el) + 1;
             String text = el.getText();
             WebElement checkBox = new Helper(driver, wait)
-                    .collectPresentedWebElement(checkBoxesCommonXpath + "[" + index + "]" + checkBoxesEndXpath);
+                    .collectClickableWebElement(checkBoxesCommonXpath + "[" + index + "]" + checkBoxesEndXpath);
             if (opt1.equals(text) || opt2.equals(text)) {
                 if (!checkBox.isSelected()) {
                     checkBox.click();
