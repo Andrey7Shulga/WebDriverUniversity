@@ -5,10 +5,8 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import bigtraining.components.Helper;
 import bigtraining.components.JSExecutor;
 import bigtraining.pages.*;
-import org.apache.log4j.BasicConfigurator;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 
@@ -32,8 +30,6 @@ public class BaseTest {
 
     @BeforeEach
     public void beforeEach() {
-        BasicConfigurator.configure();
-
         driver = new ChromeDriver();
         driver.manage().window().maximize();
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));

@@ -1,6 +1,7 @@
 package bigtraining.listeners;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.junit.jupiter.api.extension.BeforeTestExecutionCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
 import org.junit.jupiter.api.extension.TestWatcher;
@@ -9,7 +10,7 @@ public class JUnitTestExtension
         implements BeforeTestExecutionCallback, TestWatcher {
 
     private static final Logger logger =
-            Logger.getLogger(JUnitTestExtension.class);
+            LoggerFactory.getLogger(JUnitTestExtension.class);
 
     @Override
     public void beforeTestExecution(ExtensionContext context) {
