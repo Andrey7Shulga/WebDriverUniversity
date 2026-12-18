@@ -5,18 +5,15 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.util.ArrayList;
 import java.util.List;
-
-import static org.assertj.core.api.Assertions.assertThat;
 
 public class DropD_CheckB_RadioB {
 
-    private final WebDriverWait wait;
-    private final WebDriver driver;
+    private final Helper helper;
 
-    public DropD_CheckB_RadioB (WebDriver driver, WebDriverWait wait) {
-        this.driver = driver;
-        this.wait = wait;
+    public DropD_CheckB_RadioB(WebDriver driver, WebDriverWait wait) {
+        this.helper = new Helper(driver, wait);
     }
 
     public static final String tabName = "WebDriver | Dropdown Menu(s) | Checkboxe(s) | Radio Button(s)";
@@ -34,48 +31,41 @@ public class DropD_CheckB_RadioB {
     //DropDown disabled
     public static final String ddDisablebCommonXpath = "//select[@id='fruit-selects']";
 
-    public void selectNeededElements (List<WebElement> abc, String opt1, String opt2) {
-        int count = 0;
-        for (WebElement el : abc) {
-            int index = abc.indexOf(el) + 1;
-            String text = el.getText();
-            WebElement checkBox = new Helper(driver, wait)
-                    .collectClickableWebElement(checkBoxesCommonXpath + "[" + index + "]" + checkBoxesEndXpath);
+    public void selectNeededElements(List<WebElement> abc, String opt1, String opt2) {
+        for (int i = 0; i < abc.size(); i++) {
+            String text = abc.get(i).getText();
+
             if (opt1.equals(text) || opt2.equals(text)) {
+                WebElement checkBox = helper.collectClickableWebElement(
+                        checkBoxesCommonXpath + "[" + (i + 1) + "]" + checkBoxesEndXpath
+                );
+
                 if (!checkBox.isSelected()) {
                     checkBox.click();
                 }
-                assertThat(checkBox.isSelected()).isTrue();
-            }
-            if (checkBox.isSelected()) {
-                count += 1;
             }
         }
-        assertThat(count).isEqualTo(2);
     }
 
-    public void activateRadioButtonsAndCheckCounting (List<WebElement> abc) {
-        Helper hp = new Helper(driver, wait);
-        WebElement radioButton, element;
+    public List<List<Boolean>> activateRadioButtons(List<WebElement> abc) {
+        List<List<Boolean>> selectedStates = new ArrayList<>();
 
-        for (WebElement el1 : abc) {
-            int ind = abc.indexOf(el1) + 1;
-            radioButton = hp.collectClickableWebElement(radioButtonsCommonXpath + "[" + ind + "]");
-            //click if is not selected
+        for (int i = 0; i < abc.size(); i++) {
+            WebElement radioButton = helper.collectClickableWebElement(
+                    radioButtonsCommonXpath + "[" + (i + 1) + "]"
+            );
+
             if (!radioButton.isSelected()) {
                 radioButton.click();
             }
-            assertThat(radioButton.isSelected()).isTrue();
-            //check others elements for being not selected
-            int count = 0;
-            for (WebElement el2 : abc) {
-                int index = abc.indexOf(el2) + 1;
-                element = hp.collectClickableWebElement(radioButtonsCommonXpath + "[" + index + "]");
-                if (!element.isSelected()) {
-                    count++;
-                }
-            }
-            assertThat(count).isEqualTo(abc.size() - 1);
+
+            List<Boolean> currentState = abc.stream()
+                    .map(WebElement::isSelected)
+                    .toList();
+
+            selectedStates.add(currentState);
         }
+
+        return selectedStates;
     }
 }

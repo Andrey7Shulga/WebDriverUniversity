@@ -137,6 +137,17 @@ public class Testing extends BaseTest {
 
         //select elements with names 'Option 2' and 'Option 4'
         dcr.selectNeededElements(abc, "Option 2", "Option 4");
+
+        List<WebElement> checkBoxes = hp.collectWebElementsList(
+                DropD_CheckB_RadioB.checkBoxesCommonXpath + "//input"
+        );
+
+        List<Boolean> selectedStatesAfterSelection = checkBoxes.stream()
+                .map(WebElement::isSelected)
+                .toList();
+
+        assertThat(selectedStatesAfterSelection)
+                .containsExactly(false, true, false, true);
     }
 
     @Test
@@ -150,7 +161,17 @@ public class Testing extends BaseTest {
         assertThat(abc).hasSize(5);
 
         //select radioButtons alternately checking if only one is selected at the same time
-        dcr.activateRadioButtonsAndCheckCounting (abc);
+        List<List<Boolean>> selectedStates = dcr.activateRadioButtons(abc);
+
+        assertThat(selectedStates).hasSize(abc.size());
+
+        for (int i = 0; i < selectedStates.size(); i++) {
+            assertThat(selectedStates.get(i))
+                    .hasSize(abc.size())
+                    .containsOnlyOnce(true);
+
+            assertThat(selectedStates.get(i).get(i)).isTrue();
+        }
     }
 
     @Test
