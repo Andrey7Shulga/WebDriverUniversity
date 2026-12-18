@@ -51,7 +51,10 @@ public class Testing extends BaseTest {
         //click on submit button
         hp.clickElement(ContactUs.submitButtonXpath);
         //messages assertion
-        hp.messagePageHandling(message, messageTwo);
+        assertTrue(hp.bodyGetTextToCompare(message));
+        if (!messageTwo.isBlank()) {
+            assertTrue(hp.bodyGetTextToCompare(messageTwo));
+        }
     }
 
      @Test
@@ -126,8 +129,9 @@ public class Testing extends BaseTest {
         hp.openPageNeeded(Menu.dropCheckRadio_click_Xpath, DropD_CheckB_RadioB.tabName);
 
         //get checkBoxes list
-        List<WebElement> abc = hp.collectWebElementsListAndCheckSize(
-                DropD_CheckB_RadioB.checkBoxesCommonXpath, 4);
+        List<WebElement> abc = hp.collectWebElementsList(
+                DropD_CheckB_RadioB.checkBoxesCommonXpath);
+        assertThat(abc).hasSize(4);
 
         //check whether any checkbox is selected and deselect it if it is
         hp.deselectAllElementsFromList(
@@ -146,8 +150,9 @@ public class Testing extends BaseTest {
         hp.openPageNeeded(Menu.dropCheckRadio_click_Xpath, DropD_CheckB_RadioB.tabName);
 
         //get radioButtons list
-        List<WebElement> abc = hp.collectWebElementsListAndCheckSize(
-                DropD_CheckB_RadioB.radioButtonsCommonXpath, 5);
+        List<WebElement> abc = hp.collectWebElementsList(
+                DropD_CheckB_RadioB.radioButtonsCommonXpath);
+        assertThat(abc).hasSize(5);
 
         //select radioButtons alternately checking if only one is selected at the same time
         dcr.activateRadioButtonsAndCheckCounting (abc);
@@ -160,11 +165,16 @@ public class Testing extends BaseTest {
          hp.openPageNeeded(Menu.dropCheckRadio_click_Xpath, DropD_CheckB_RadioB.tabName);
 
         //get radioButtons list
-        List<WebElement> abc = hp.collectWebElementsListAndCheckSize(
-                DropD_CheckB_RadioB.rbDisablebCommonXpath, 3);
+        List<WebElement> abc = hp.collectWebElementsList(
+                DropD_CheckB_RadioB.rbDisablebCommonXpath);
+        assertThat(abc).hasSize(3);
 
         //select radioButtons alternately checking if only one is disabled
-        hp.checkWebElementsListForDisabledElement(abc, 2, "cabbage");
+        List<String> values = hp.clickEnabledElementsAndCollectValues(abc);
+
+        assertThat(values)
+                .hasSize(2)
+                .doesNotContain("cabbage");
         hp.sleep(2000);
     }
 
@@ -174,10 +184,14 @@ public class Testing extends BaseTest {
         hp.openPageNeeded(Menu.dropCheckRadio_click_Xpath, DropD_CheckB_RadioB.tabName);
 
         //get dropDown options list
-        List<WebElement> abc = hp.collectWebElementsListAndCheckSize(
-                DropD_CheckB_RadioB.ddDisablebCommonXpath + "/option", 4);
+        List<WebElement> abc = hp.collectWebElementsList(
+                DropD_CheckB_RadioB.ddDisablebCommonXpath + "/option");
+        assertThat(abc).hasSize(4);
 
-        hp.checkWebElementsListForDisabledElement(abc, 3, "orange");
+        List<String> values = hp.clickEnabledElementsAndCollectValues(abc);
+        assertThat(values)
+                .hasSize(3)
+                .doesNotContain("orange");
         hp.sleep(2000);
     }
 
@@ -210,9 +224,10 @@ public class Testing extends BaseTest {
         //hover on the right element to click the first link
         hp.hoverAnElementNeeded(ActionsTest.hoverRightXpath);
         //get links list
-        List<WebElement> abc = hp.collectWebElementsListAndCheckSize(
-                ActionsTest.rightLinksListXpath, 2);
-        abc.get(0).click();
+        List<WebElement> abc = hp.collectWebElementsList(
+                ActionsTest.rightLinksListXpath);
+        assertThat(abc).hasSize(2);
+        abc.getFirst().click();
 
         assertThat(hp.getTextFromAlert()).isEqualTo(ActionsTest.alertMessage);
         hp.alertAccept();

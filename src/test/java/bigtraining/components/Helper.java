@@ -74,24 +74,6 @@ public class Helper {
         }
     }
 
-    public void messagePageHandling(String message, String messageTwo) {
-        String errorPageXpath = "//body/br";
-        List<WebElement> errorPage = driver.findElements(By.xpath(errorPageXpath));
-        int size;
-        if (errorPage != null) {
-             size = errorPage.size();
-            if (size == 2) {
-                assertThat(bodyGetTextToCompare(message)).isTrue();
-                assertThat(bodyGetTextToCompare(messageTwo)).isTrue();
-            } else if (size == 1) {
-                assertThat(bodyGetTextToCompare(message)).isTrue();
-
-            }
-        } else  {
-            assertThat(bodyGetTextToCompare(message)).isTrue();
-        }
-    }
-
     public void scrollBarElementActivate(String elementXpath) {
         collectPresentedWebElement(elementXpath).sendKeys(Keys.END);
     }
@@ -100,22 +82,17 @@ public class Helper {
         collectPresentedWebElement(elementXpath).sendKeys(text);
     }
 
-    public void checkWebElementsListForDisabledElement(List<WebElement> abc, int size, String disabledValue) {
-        List<String> list = new ArrayList<>();
-        for (WebElement dd : abc) {
-            if (dd.isEnabled()) {
-                dd.click();
-                list.add(dd.getAttribute("value"));
+    public List<String> clickEnabledElementsAndCollectValues(List<WebElement> elements) {
+        List<String> values = new ArrayList<>();
+
+        for (WebElement element : elements) {
+            if (element.isEnabled()) {
+                element.click();
+                values.add(element.getAttribute("value"));
             }
         }
-        assertThat(list.size()).isEqualTo(size);
-        assertThat(list.toString()).doesNotContain(disabledValue);
-    }
 
-    public List<WebElement> collectWebElementsListAndCheckSize (String xPath, int size) {
-        List<WebElement> containerList = collectWebElementsList(xPath);
-        assertThat(containerList).hasSize(size);;
-        return containerList;
+        return values;
     }
 
     public void deselectAllElementsFromList (List<WebElement> abc, String startXpath, String endXpath) {
