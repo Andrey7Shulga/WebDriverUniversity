@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.testng.AssertJUnit.*;
 
 public class Helper {
 
@@ -82,13 +81,14 @@ public class Helper {
         if (errorPage != null) {
              size = errorPage.size();
             if (size == 2) {
-                assertTrue(bodyGetTextToCompare(message));
-                assertTrue(bodyGetTextToCompare(messageTwo));
+                assertThat(bodyGetTextToCompare(message)).isTrue();
+                assertThat(bodyGetTextToCompare(messageTwo)).isTrue();
             } else if (size == 1) {
-                assertTrue(bodyGetTextToCompare(message));
+                assertThat(bodyGetTextToCompare(message)).isTrue();
+
             }
         } else  {
-            assertTrue(bodyGetTextToCompare(message));
+            assertThat(bodyGetTextToCompare(message)).isTrue();
         }
     }
 
@@ -114,7 +114,7 @@ public class Helper {
 
     public List<WebElement> collectWebElementsListAndCheckSize (String xPath, int size) {
         List<WebElement> containerList = collectWebElementsList(xPath);
-        assertEquals(size, containerList.size());
+        assertThat(containerList).hasSize(size);;
         return containerList;
     }
 
@@ -126,7 +126,7 @@ public class Helper {
                 checkBox.click();
                 wait.until(ExpectedConditions.elementSelectionStateToBe(checkBox, false));
             }
-            assertFalse(checkBox.isSelected());
+            assertThat(checkBox.isSelected()).isFalse();
         }
     }
 

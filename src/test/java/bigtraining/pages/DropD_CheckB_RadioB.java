@@ -7,8 +7,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.util.List;
 
-import static org.testng.AssertJUnit.assertEquals;
-import static org.testng.AssertJUnit.assertTrue;
+import static org.assertj.core.api.Assertions.assertThat;
 
 public class DropD_CheckB_RadioB {
 
@@ -46,13 +45,13 @@ public class DropD_CheckB_RadioB {
                 if (!checkBox.isSelected()) {
                     checkBox.click();
                 }
-                assertTrue(checkBox.isSelected());
+                assertThat(checkBox.isSelected()).isTrue();
             }
             if (checkBox.isSelected()) {
                 count += 1;
             }
         }
-        assertEquals(count, 2);
+        assertThat(count).isEqualTo(2);
     }
 
     public void activateRadioButtonsAndCheckCounting (List<WebElement> abc) {
@@ -66,7 +65,7 @@ public class DropD_CheckB_RadioB {
             if (!radioButton.isSelected()) {
                 radioButton.click();
             }
-            assertTrue(radioButton.isSelected());
+            assertThat(radioButton.isSelected()).isTrue();
             //check others elements for being not selected
             int count = 0;
             for (WebElement el2 : abc) {
@@ -76,7 +75,7 @@ public class DropD_CheckB_RadioB {
                     count++;
                 }
             }
-            assertEquals(abc.size() - 1, count);
+            assertThat(count).isEqualTo(abc.size() - 1);
         }
     }
 }
