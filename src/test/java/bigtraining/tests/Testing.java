@@ -8,10 +8,10 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.openqa.selenium.WebElement;
-
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.*;
 
 @ExtendWith(JUnitTestExtension.class)
 public class Testing extends BaseTest {
@@ -318,9 +318,35 @@ public class Testing extends BaseTest {
     @Test
     public void autoComplete() {
         hp.openPageNeeded(Menu.autoComplete_Xpath, AutocompleteTextfield.tabName);
-        //send a letter into the input field
-        hp.sendKeysToElement(AutocompleteTextfield.inputField_xPath, AutocompleteTextfield.letter);
-        //choose an element and make assertions
-        actf.chooseElementNeeded();
+        hp.sendKeysToElement(
+                AutocompleteTextfield.inputField_xPath,
+                AutocompleteTextfield.letter
+        );
+
+        AutocompleteTextfield.AutocompleteResult result =
+                actf.chooseElementNeeded();
+
+        assertAll("Autocomplete results",
+                () -> assertEquals(4, result.suggestions().size(),
+                        "Expected exactly 4 suggestions"),
+                () -> assertFalse(result.suggestions().contains(null),
+                        "Suggestions must not contain null"),
+                () -> assertEquals(4, result.highlightedLetters().size(),
+                        "Expected exactly 4 highlighted letters"),
+                () -> assertTrue(
+                        result.highlightedLetters().stream()
+                                .allMatch(AutocompleteTextfield.letter::equals),
+                        "All highlighted letters must be L"
+                ),
+                () -> assertEquals(
+                        AutocompleteTextfield.itemToChoose,
+                        result.selectedItem(),
+                        "Selected item must be Linguine"
+                ),
+                () -> assertFalse(
+                        result.bodyText().contains(AutocompleteTextfield.itemToChoose),
+                        "Selected item must not remain on the page after submit"
+                )
+        );
     }
 }

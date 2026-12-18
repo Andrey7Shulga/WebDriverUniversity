@@ -5,16 +5,14 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.util.ArrayList;
 import java.util.List;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.testng.AssertJUnit.*;
 
 public class AutocompleteTextfield {
 
     private final WebDriverWait wait;
 
-    public static final String tabName = "WebDriver | Contact Us";
+    public static final String tabName = "Autocomplete TextField | WebDriverUniversity";
     public static final String inputField_xPath = "//*[@id='myInput']";
     public static final String submitButton_xPath = "//*[@id='submit-button']";
     public static final String itemsList_xPath = "//*[@class='autocomplete-items']/div";
@@ -25,61 +23,71 @@ public class AutocompleteTextfield {
         this.wait = wait;
     }
 
-    public void chooseElementNeeded () {
-        //collect a list of elements value
-        List<WebElement> abc =
-                collectWebElementsListAndCheckSize(itemsList_xPath, 4);
-        for (WebElement k : abc) {
-            assertThat(k.getText()).isNotEqualTo(null);
-        }
+    public record AutocompleteResult(
+            List<String> suggestions,
+            List<String> highlightedLetters,
+            String selectedItem,
+            String bodyText
+    ) {}
 
-        for (int i = 1; i <= abc.size(); i++) {
-            String text = getTextFromElement
-                    (itemsList_xPath + "[" + i + "]" + "/strong");
-            assertThat(text).isEqualTo(letter);
-            String value = getTextFromAttribute(
-                    itemsList_xPath + "[" + i + "]" + "/input", "value");
+    public AutocompleteResult chooseElementNeeded() {
+        List<String> suggestions = new ArrayList<>();
+        List<String> highlightedLetters = new ArrayList<>();
+        String selectedItem = null;
+        String bodyText = null;
+        WebElement selectedElement = null;
+
+        List<WebElement> elements = collectWebElementsList(itemsList_xPath);
+
+        for (WebElement element : elements) {
+            String highlightedLetter = element.findElement(By.xpath("./strong")).getText();
+            highlightedLetters.add(highlightedLetter);
+
+            String value = element.findElement(By.xpath("./input")).getAttribute("value");
+            suggestions.add(value);
+
             if (value.equals(itemToChoose)) {
-                //choose and click the element needed
-                clickElement(itemsList_xPath + "[" + i + "]");
-                waitUntilElementIsNotVisible(itemsList_xPath);
-                bodyGetTextToCompare(value);
-                //click the submit button
-                clickElement(submitButton_xPath);
-                assertFalse(bodyGetTextToCompare(value));
-                break;
+                selectedItem = value;
+                selectedElement = element;
             }
         }
+
+        if (selectedElement != null) {
+            wait.until(ExpectedConditions.elementToBeClickable(selectedElement)).click();
+            waitUntilElementIsNotVisible(itemsList_xPath);
+            clickElement(submitButton_xPath);
+            bodyText = getBodyText();
+        }
+
+        return new AutocompleteResult(
+                suggestions,
+                highlightedLetters,
+                selectedItem,
+                bodyText
+        );
     }
 
-    public List<WebElement> collectWebElementsListAndCheckSize (String xPath, int size) {
-        List<WebElement> containerList = wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(By.xpath(xPath)));
-        assertEquals(size, containerList.size());
-        return containerList;
+    private List<WebElement> collectWebElementsList(String xPath) {
+        return wait.until(
+                ExpectedConditions.presenceOfAllElementsLocatedBy(By.xpath(xPath))
+        );
     }
 
-    public String getTextFromElement (String elementXpath) {
-        WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(elementXpath)));
-        return element.getText();
-    }
-
-    public String getTextFromAttribute (String xpath, String attribute) {
-        WebElement element = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(xpath)));
-        return element.getAttribute(attribute);
-    }
-
-    public void clickElement(String elementXpath) {
-        WebElement element =
-                wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(elementXpath)));
+    private void clickElement(String elementXpath) {
+        WebElement element = wait.until(
+                ExpectedConditions.elementToBeClickable(By.xpath(elementXpath))
+        );
         element.click();
     }
 
-    public void waitUntilElementIsNotVisible (String xpath) {
+    private void waitUntilElementIsNotVisible (String xpath) {
         wait.until(ExpectedConditions.invisibilityOfElementLocated(By.xpath(xpath)));
     }
 
-    public boolean bodyGetTextToCompare(String text) {
-        WebElement element = wait.until(ExpectedConditions.presenceOfElementLocated(By.tagName("body")));
-        return element.getText().contains(text);
+    private String getBodyText() {
+        WebElement element = wait.until(
+                ExpectedConditions.presenceOfElementLocated(By.tagName("body"))
+        );
+        return element.getText();
     }
 }
