@@ -23,10 +23,20 @@ public class Testing extends BaseTest {
         //type the data to the fields
         cu.typeData();
         //compare input data and actual data
-        cu.validateInputData();
+        assertAll(
+                () -> assertEquals("Chris", cu.getAttribute(ContactUs.fnameXpath, "value")),
+                () -> assertEquals("Boil", cu.getAttribute(ContactUs.lnameXpath, "value")),
+                () -> assertEquals("1@hotmail.com", cu.getAttribute(ContactUs.emailXpath, "value")),
+                () -> assertEquals("Hello, World", cu.getAttribute(ContactUs.commentsXpath, "value"))
+        );
         hp.clickElement(ContactUs.resetButtonXpath);
         //validate all the fields to
-        cu.validateResetOption();
+        assertAll(
+                () -> assertEquals("", cu.getAttribute(ContactUs.fnameXpath, "value")),
+                () -> assertEquals("", cu.getAttribute(ContactUs.lnameXpath, "value")),
+                () -> assertEquals("", cu.getAttribute(ContactUs.emailXpath, "value")),
+                () -> assertEquals("", cu.getAttribute(ContactUs.commentsXpath, "value"))
+        );
         //re-input data to submit
         cu.typeData();
         hp.clickElement(ContactUs.submitButtonXpath);

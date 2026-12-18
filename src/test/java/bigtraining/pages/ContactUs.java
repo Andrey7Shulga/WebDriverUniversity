@@ -6,22 +6,17 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import static org.testng.AssertJUnit.assertEquals;
-
 public class ContactUs {
     private final WebDriver driver;
     private final WebDriverWait wait;
-    private WebElement element;
-
-    private final String fnameXpath = "//*[@name='first_name']";
-    private final String lnameXpath = "//*[@name='last_name']";
-    private final String emailXpath = "//*[@name='email']";
-    private final String commentsXpath = "//*[@name='message']";
+    public static final String fnameXpath = "//*[@name='first_name']";
+    public static final String lnameXpath = "//*[@name='last_name']";
+    public static final String emailXpath = "//*[@name='email']";
+    public static final String commentsXpath = "//*[@name='message']";
     private final String fnameValue = "Chris";
     private final String lnameValue = "Boil";
     private final String emailValue = "1@hotmail.com";
     private final String commentsValue = "Hello, World";
-    private final String atribute = "value";
     public static final String tabName = "WebDriver | Contact Us";
     public static final String resetButtonXpath = "//*[@type='reset']";
     public static final String submitButtonXpath = "//*[@type='submit']";
@@ -47,26 +42,11 @@ public class ContactUs {
         setValue(commentsXpath, commentsValue);
     }
 
-    public void validateInputData () {
-        assertEquals(getAttribute(fnameXpath, atribute), fnameValue);
-        assertEquals(getAttribute(lnameXpath, atribute), lnameValue);
-        assertEquals(getAttribute(emailXpath, atribute), emailValue);
-        assertEquals(getAttribute(commentsXpath, atribute), commentsValue);
-    }
-
-    public void validateResetOption () {
-        assertEquals(getAttribute(fnameXpath, atribute), "");
-        assertEquals(getAttribute(lnameXpath, atribute), "");
-        assertEquals(getAttribute(emailXpath, atribute), "");
-        assertEquals(getAttribute(commentsXpath, atribute), "");
-    }
-
     public void setValue (String xpath, String val) {
-        element = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(xpath)));
+        WebElement element = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(xpath)));
         element.clear();
         element.sendKeys(val);
     }
-
 
     public String getAttribute (String xpath, String atr) {
         return driver.findElement(By.xpath(xpath)).getAttribute(atr);
