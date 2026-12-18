@@ -18,10 +18,9 @@ public class Menu {
     public static final String scrolling_Xpath = takeLocatorNeeded("scrolling-around");
     public static final String popUpAlerts_Xpath = takeLocatorNeeded("popup-alerts");
     public static final String appearDisappearText_Xpath = "//a[@href='Accordion/index.html']";
-    public static final String datePicker_Xpath = takeLocatorNeeded("datepicker");
-    public static final String fileUpload_Xpath = takeLocatorNeeded("file-upload");
-    public static final String autoComplete_Xpath =
-            "//a[@href='Autocomplete-TextField/autocomplete-textfield.html']";
+    public static final String datePicker_Xpath = "//a[@href='Datepicker/index.html']";
+    public static final String fileUpload_Xpath = "//a[@href='File-Upload/index.html']";
+    public static final String autoComplete_Xpath = "//a[@href='Autocomplete-TextField/autocomplete-textfield.html']";
 
     public Menu(WebDriver driver, WebDriverWait wait) {
         this.driver = driver;
