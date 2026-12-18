@@ -16,21 +16,15 @@ import java.util.Objects;
 
 public class Helper {
 
-    private WebDriver driver;
-    private WebDriverWait wait;
-    private Actions actions;
+    private final WebDriver driver;
+    private final WebDriverWait wait;
+    private final Actions actions;
 
     public Helper(WebDriver driver, WebDriverWait wait) {
         this.driver = driver;
         this.wait = wait;
         actions = new Actions(driver);
     }
-
-    public Helper(WebDriverWait wait) {
-        this.wait = wait;
-    }
-
-    public Helper() {}
 
     public List<WebElement> collectWebElementsList (String xPath) {
         Objects.requireNonNull(xPath);
@@ -177,21 +171,18 @@ public class Helper {
 
     public void dragAndDropTest(String dragXpath, String dropXpath) {
         actions.dragAndDrop(collectClickableWebElement(dragXpath), collectClickableWebElement(dropXpath))
-                .pause(2000)
                 .build()
                 .perform();
     }
 
     public void doubleClickTest (String xPath) {
         actions.doubleClick(collectClickableWebElement(xPath))
-                .pause(2000)
                 .build()
                 .perform();
     }
 
     public void clickAndHoldTest (String xPath) {
         actions.clickAndHold(collectClickableWebElement(xPath))
-                .pause(2000)
                 .build()
                 .perform();
     }
@@ -224,14 +215,6 @@ public class Helper {
 
     public void waitUntilElementIsPresented (String elementXpath, String elementText) {
         wait.until(ExpectedConditions.textToBePresentInElementLocated(By.xpath(elementXpath), elementText));
-    }
-
-    public void sleep (int timeout) {
-        try {
-            Thread.sleep(timeout);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
     }
 
     /**
