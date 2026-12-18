@@ -72,10 +72,6 @@ public class Helper {
         }
     }
 
-    public void scrollBarElementActivate(String elementXpath) {
-        collectClickableWebElement(elementXpath).sendKeys(Keys.END);
-    }
-
     public void sendKeysToElement(String elementXpath, String text) {
         collectClickableWebElement(elementXpath).sendKeys(text);
     }
@@ -217,19 +213,8 @@ public class Helper {
      * ACTIONS BLOCK - END
      */
 
-    public String getTextFromAttribute (String xpath, String attribute) {
-        return collectClickableWebElement(xpath).getAttribute(attribute);
-    }
-
     public void waitAttributeToHaveValue (String xpath, String attribute, String value) {
         wait.until(ExpectedConditions.attributeContains(By.xpath(xpath), attribute, value));
-    }
-
-
-    public void setValue (String xpath, String val) {
-        WebElement element = collectClickableWebElement(xpath);
-        element.clear();
-        element.sendKeys(val);
     }
 
     public void waitUntilElementsValueIsAbsence (String xPath, String elementValue) {
@@ -247,10 +232,6 @@ public class Helper {
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
-    }
-
-    public void waitUntilElementIsNotVisible (String xpath) {
-        wait.until(ExpectedConditions.invisibilityOfElementLocated(By.xpath(xpath)));
     }
 
     /**
