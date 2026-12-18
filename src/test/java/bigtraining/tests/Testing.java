@@ -65,19 +65,16 @@ public class Testing extends BaseTest {
          hp.actionMoveAndClickElement(ButtonClick.ActionMoveClickButton_Xpath);
          assertThat(hp.getTextFromElement(ButtonClick.passTextXpath)).isEqualTo(ButtonClick.passText);
 
-         hp.sleep(1000);
          hp.clickElement(ButtonClick.CloseButton);
          //click the WebElement button asserting a success window message and close the popup window
          hp.clickElement(ButtonClick.webElementClickButton_Xpath);
          assertThat(hp.getTextFromElement(ButtonClick.webPassTextXpath)).isEqualTo(ButtonClick.webPassText);
 
-         hp.sleep(1000);
          hp.clickElement(ButtonClick.webCloseButton);
          //javascript click asserting a success window message and close the popup window
          jsExecutor.clickOnElement("#button2");
          assertThat(hp.getTextFromElement(ButtonClick.jsPassTextXpath)).isEqualTo(ButtonClick.jsPassText);
 
-         hp.sleep(1000);
          hp.clickElement(ButtonClick.jsCloseButton);
      }
 
@@ -104,7 +101,6 @@ public class Testing extends BaseTest {
         //check a list of elements names
         containerNames = tdl.checkContainerSizeAndGetNamesList();
         assertThat(containerNames.size()).isEqualTo(3);
-        hp.sleep(2000);
     }
 
     @Test
@@ -119,8 +115,6 @@ public class Testing extends BaseTest {
         hp.waitUntilElementIsPresented(DropD_CheckB_RadioB.ddmAreaXpath, "SQL");
         hp.waitUntilElementIsPresented(DropD_CheckB_RadioB.ddmAreaXpath, "JUnit");
         hp.waitUntilElementIsPresented(DropD_CheckB_RadioB.ddmAreaXpath, "CSS");
-
-        hp.sleep(2000);
     }
 
     @Test
@@ -143,7 +137,6 @@ public class Testing extends BaseTest {
 
         //select elements with names 'Option 2' and 'Option 4'
         dcr.selectNeededElements(abc, "Option 2", "Option 4");
-        hp.sleep(2000);
     }
 
     @Test
@@ -158,7 +151,6 @@ public class Testing extends BaseTest {
 
         //select radioButtons alternately checking if only one is selected at the same time
         dcr.activateRadioButtonsAndCheckCounting (abc);
-        hp.sleep(2000);
     }
 
     @Test
@@ -177,7 +169,6 @@ public class Testing extends BaseTest {
         assertThat(values)
                 .hasSize(2)
                 .doesNotContain("cabbage");
-        hp.sleep(2000);
     }
 
     @Test
@@ -194,7 +185,6 @@ public class Testing extends BaseTest {
         assertThat(values)
                 .hasSize(3)
                 .doesNotContain("orange");
-        hp.sleep(2000);
     }
 
     @Test
@@ -246,7 +236,6 @@ public class Testing extends BaseTest {
         hp.clickAndHoldTest(ActionsTest.clickAndHoldXpath);
         String text = hp.getTextFromElement(ActionsTest.clickAndHoldXpath);
         assertThat(text).contains("Well done!");
-        hp.sleep(2000);
     }
 
     @Test
@@ -267,8 +256,6 @@ public class Testing extends BaseTest {
         hp.clickElement(PopUpAlerts.ajaxLoaderButton);
         hp.clickElement(PopUpAlerts.ajaxAnswerButton);
         hp.clickElement(PopUpAlerts.modalAlertClose);
-
-        hp.sleep(2000);
     }
 
     @Test
@@ -276,23 +263,19 @@ public class Testing extends BaseTest {
         hp.openPageNeeded(Menu.appearDisappearText_Xpath, AccordionTextAffects.tabName);
         ata.clickAndWait(
                 AccordionTextAffects.manualTesting_Xpath,
-                AccordionTextAffects.manualTesting_Text,
-                1000);
+                AccordionTextAffects.manualTesting_Text);
         ata.clickAndWait(
                 AccordionTextAffects.cucumberBDD_Xpath,
-                AccordionTextAffects.cucumberBDD_Text,
-                1000);
+                AccordionTextAffects.cucumberBDD_Text);
         ata.clickAndWait(
                 AccordionTextAffects.automationTesting_Xpath,
-                AccordionTextAffects.automationTesting_Text,
-                1000);
+                AccordionTextAffects.automationTesting_Text);
 
         //wait for proper loading
         hp.waitUntilElementIsPresented(AccordionTextAffects.hiddenTextArea_Xpath, AccordionTextAffects.textForWaiting);
         ata.clickAndWait(
                 AccordionTextAffects.keepClicking_Xpath,
-                AccordionTextAffects.keepClicking_Text,
-                1000);
+                AccordionTextAffects.keepClicking_Text);
     }
 
     @Test
@@ -317,7 +300,7 @@ public class Testing extends BaseTest {
         assertThat(hp.getTextFromElement(DatePicker.datePickerSwitch_Xpath))
                 .contains(DatePicker.year)
                 .contains(DatePicker.month);
-        hp.sleep(3000);
+        //to sea actual result
     }
 
 

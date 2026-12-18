@@ -1,6 +1,5 @@
 package bigtraining.pages;
 
-import bigtraining.components.Helper;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -26,12 +25,16 @@ public class AccordionTextAffects {
         this.wait = wait;
     }
 
-    public void clickAndWait (String xPath, String textToPresent, int timeout) {
-        Helper hp = new Helper(wait);
-        WebElement element = hp.collectClickableWebElement(xPath);
+    public void clickAndWait(String xPath, String textToPresent) {
+        WebElement element = wait.until(
+                ExpectedConditions.elementToBeClickable(By.xpath(xPath))
+        );
         element.click();
-        hp.waitUntilElementIsPresented("//body", textToPresent);
-        hp.sleep(timeout);
+
+        wait.until(ExpectedConditions.textToBePresentInElementLocated(
+                By.xpath("//body"), textToPresent
+        ));
+
         element.click();
     }
 }
