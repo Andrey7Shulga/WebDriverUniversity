@@ -11,3 +11,6 @@ target/
 # Java
 config.properties
 *.log
+
+# Allure
+allure-results/
