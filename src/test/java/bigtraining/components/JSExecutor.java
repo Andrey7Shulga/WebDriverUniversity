@@ -9,12 +9,10 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class JSExecutor {
 
-    private final WebDriver driver;
     private final WebDriverWait wait;
     private final JavascriptExecutor js;
 
     public JSExecutor (WebDriver driver, WebDriverWait wait) {
-        this.driver = driver;
         this.wait = wait;
         this.js = (JavascriptExecutor) driver;
     }
