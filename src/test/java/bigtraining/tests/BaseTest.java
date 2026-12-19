@@ -35,13 +35,16 @@ public class BaseTest {
     public void beforeEach() {
         driver = new ChromeDriver();
         driver.manage().window().maximize();
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+
+        // Disable implicit wait to avoid unpredictable delays when combined with explicit waits.
+        // Use WebDriverWait for controlled, condition-based element synchronization.
+        driver.manage().timeouts().implicitlyWait(Duration.ZERO);
         wait = new WebDriverWait(driver, Duration.ofSeconds(12));
 
         hp = new Helper(driver, wait);
         jsExecutor = new JSExecutor(driver, wait);
         cu = new ContactUs(driver, wait);
-        tdl = new ToDoList(driver, wait);
+        tdl = new ToDoList(hp);
         dcr = new DropD_CheckB_RadioB(driver, wait);
         dp = new DatePicker(driver, wait);
         ata = new AccordionTextAffects(wait);

@@ -10,8 +10,7 @@ import java.util.List;
 
 public class ToDoList {
 
-    private final WebDriver driver;
-    private final WebDriverWait wait;
+    private final Helper helper;
 
     public static final String tabName = "WebDriver | To Do List";
     public static final String nameToDelete = "Practice magic";
@@ -20,14 +19,13 @@ public class ToDoList {
     public static final String containerListXpath = "//ul/li";
     public static final String newElementFieldXpath = "//input";
 
-    public ToDoList (WebDriver driver, WebDriverWait wait) {
-        this.driver = driver;
-        this.wait = wait;
+    public ToDoList(Helper helper) {
+        this.helper = helper;
     }
 
     public List<String> checkContainerSizeAndGetNamesList() {
         List<WebElement> containerList =
-                new Helper(driver, wait).collectWebElementsList(containerListXpath);
+                helper.collectWebElementsList(containerListXpath);
 
         return containerList.stream()
                 .map(WebElement::getText)
