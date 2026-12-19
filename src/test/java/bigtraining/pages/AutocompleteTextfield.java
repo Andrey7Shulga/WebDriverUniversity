@@ -86,7 +86,7 @@ public class AutocompleteTextfield {
 
     private String getBodyText() {
         WebElement element = wait.until(
-                ExpectedConditions.presenceOfElementLocated(By.tagName("body"))
+                ExpectedConditions.visibilityOfElementLocated(By.tagName("body"))
         );
         return element.getText();
     }

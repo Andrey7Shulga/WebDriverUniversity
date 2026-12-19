@@ -26,15 +26,16 @@ public class AccordionTextAffects {
     }
 
     public void clickAndWait(String xPath, String textToPresent) {
-        WebElement element = wait.until(
+        wait.until(
                 ExpectedConditions.elementToBeClickable(By.xpath(xPath))
-        );
-        element.click();
+        ).click();
 
         wait.until(ExpectedConditions.textToBePresentInElementLocated(
                 By.xpath("//body"), textToPresent
         ));
 
-        element.click();
+        wait.until(
+                ExpectedConditions.elementToBeClickable(By.xpath(xPath))
+        ).click();
     }
 }
