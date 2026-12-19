@@ -43,7 +43,11 @@ public class JSExecutor {
         js.executeScript("window.scrollTo(0, document.body.scrollHeight)");
     }
 
-    public void clickOnElement (String ccsPath) {
-        js.executeScript("document.querySelector('" + ccsPath + "').click();");
+    public void clickOnElement(String cssPath) {
+        WebElement element = wait.until(
+                ExpectedConditions.presenceOfElementLocated(By.cssSelector(cssPath))
+        );
+
+        js.executeScript("arguments[0].click();", element);
     }
 }

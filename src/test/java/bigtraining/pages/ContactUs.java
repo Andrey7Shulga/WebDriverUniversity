@@ -42,13 +42,18 @@ public class ContactUs {
         setValue(commentsXpath, commentsValue);
     }
 
-    public void setValue (String xpath, String val) {
-        WebElement element = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(xpath)));
+    public void setValue(String xpath, String val) {
+        WebElement element = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(By.xpath(xpath))
+        );
         element.clear();
         element.sendKeys(val);
     }
 
-    public String getAttribute (String xpath, String atr) {
-        return driver.findElement(By.xpath(xpath)).getAttribute(atr);
+    public String getAttribute(String xpath, String atr) {
+        WebElement element = wait.until(
+                ExpectedConditions.presenceOfElementLocated(By.xpath(xpath))
+        );
+        return element.getAttribute(atr);
     }
 }
