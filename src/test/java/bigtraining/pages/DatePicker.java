@@ -29,28 +29,26 @@ public class DatePicker {
         this.helper = helper;
     }
 
-    public void chooseYear () {
-        //extract from menu the current year chosen
-        String currentYear = getYearFromElement();
-        //get a year needed
-        //parse String to int
-        int int_year = Integer.parseInt(year);
-        int int_currentYear = Integer.parseInt(currentYear);
+    public void chooseYear() {
+        int targetYear = Integer.parseInt(year);
+        int currentYear = Integer.parseInt(getYearFromElement());
 
-        if (int_currentYear > int_year) {
-            while (int_currentYear != int_year) {
-                //press the 'previous' button
+        while (currentYear != targetYear) {
+            if (currentYear > targetYear) {
                 helper.clickElement(prevButton_Xpath);
-                currentYear = getYearFromElement();
-                int_currentYear = Integer.parseInt(currentYear);
-            }
-        } else if (int_currentYear < int_year) {
-            while (int_currentYear != int_year) {
-                //press the 'next' button
+            } else {
                 helper.clickElement(nextButton_Xpath);
-                currentYear = getYearFromElement();
-                int_currentYear = Integer.parseInt(currentYear);
             }
+
+            int updatedYear = Integer.parseInt(getYearFromElement());
+
+            if (updatedYear == currentYear) {
+                throw new IllegalStateException(
+                        "DatePicker year did not change. Current year: " + currentYear
+                );
+            }
+
+            currentYear = updatedYear;
         }
     }
 
