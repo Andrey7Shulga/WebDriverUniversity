@@ -1,8 +1,6 @@
 package bigtraining.pages;
 
 import bigtraining.components.Helper;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class DatePicker {
 
@@ -27,8 +25,8 @@ public class DatePicker {
     private static final String prevButton_Xpath = dropDownMenu_Xpath + "//th[@class='prev']";
     private static final String nextButton_Xpath = dropDownMenu_Xpath + "//th[@class='next']";
 
-    public DatePicker (WebDriver driver, WebDriverWait wait) {
-        this.helper = new Helper(driver, wait);
+    public DatePicker(Helper helper) {
+        this.helper = helper;
     }
 
     public void chooseYear () {

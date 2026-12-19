@@ -1,9 +1,7 @@
 package bigtraining.pages;
 
 import bigtraining.components.Helper;
-import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,8 +10,8 @@ public class DropD_CheckB_RadioB {
 
     private final Helper helper;
 
-    public DropD_CheckB_RadioB(WebDriver driver, WebDriverWait wait) {
-        this.helper = new Helper(driver, wait);
+    public DropD_CheckB_RadioB(Helper helper) {
+        this.helper = helper;
     }
 
     public static final String tabName = "WebDriver | Dropdown Menu(s) | Checkboxe(s) | Radio Button(s)";
